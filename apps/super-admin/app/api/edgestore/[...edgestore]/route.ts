@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 // EdgeStore contract (spec section 5): buckets tenantLogos + staffAvatars.
 // Client uploads directly to EdgeStore and sends only the returned URL to Express.
 // Stub gracefully when keys are absent — never invent real keys.
-export const buckets = ['tenantLogos', 'staffAvatars'] as const;
+const buckets = ['tenantLogos', 'staffAvatars'] as const;
 async function handler(req: Request) {
   if (!process.env.EDGE_STORE_ACCESS_KEY || !process.env.EDGE_STORE_SECRET_KEY) {
     return NextResponse.json(
